@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Huertos Escolares | COBAEV 34 Nanchital</title>
+
+<style>
+:root{
+ --verde:#899D18;
+ --beige:#EBCF88;
+ --cafe:#593B29;
+}
+
+body{
+ margin:0;
+ font-family:Arial, Helvetica, sans-serif;
+ background:var(--beige);
+ color:var(--cafe);
+}
+
+header{
+ background:linear-gradient(90deg,var(--verde),#6f8013);
+ padding:25px 20px;
+ position:relative;
+}
+
+header h2{margin:0;font-size:28px}
+
+nav{
+ position:absolute;
+ top:20px;
+ right:20px;
+}
+
+nav button{
+ margin-left:8px;
+ padding:10px 16px;
+ background:var(--cafe);
+ color:#fff;
+ border:none;
+ border-radius:6px;
+ cursor:pointer;
+ font-size:14px;
+}
+
+nav button:hover{opacity:.85}
+
+section{
+ padding:50px 15%;
+ display:none;
+ line-height:1.7;
+}
+
+section.activo{display:block}
+
+section h3{
+ font-size:26px;
+ margin-bottom:20px;
+}
+
+.imagen{
+ width:100%;
+ max-width:520px;
+ height:200px;
+ border:2px dashed var(--cafe);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ margin:15px 0 30px;
+ background:#f3e7c3;
+}
+
+.cosecha{margin-bottom:35px}
+.cosecha img{display:block}
+
+.btn-cobaev{
+ position:fixed;
+ bottom:20px;
+ right:20px;
+ background:var(--verde);
+ color:var(--cafe);
+ padding:12px 16px;
+ text-decoration:none;
+ font-weight:bold;
+ border-radius:6px;
+}
+
+/* ===== GALERÍA ===== */
+.galeria{
+ display:grid;
+ grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+ gap:15px;
+ margin-top:25px;
+}
+
+.galeria img{
+ width:100%;
+ height:150px;
+ object-fit:cover;
+ border-radius:6px;
+ border:2px solid var(--cafe);
+}
+
+/* ===== REGISTRO ===== */
+#registro{
+ position:fixed;
+ inset:0;
+ background:rgba(0,0,0,0.65);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ z-index:10;
+}
+
+#registro div{
+ background:var(--beige);
+ padding:30px;
+ width:320px;
+ border-radius:8px;
+}
+
+#registro h3{text-align:center}
+
+input,select{
+ width:100%;
+ padding:8px;
+ margin:8px 0;
+}
+
+#registro button{
+ width:100%;
+ padding:10px;
+ background:var(--verde);
+ border:none;
+ font-weight:bold;
+ cursor:pointer;
+}
+</style>
+
+<script>
+function mostrar(id){
+ document.querySelectorAll('section').forEach(s=>s.classList.remove('activo'));
+ document.getElementById(id).classList.add('activo');
+}
+
+function entrar(){
+ document.getElementById('registro').style.display='none';
+}
+</script>
+</head>
+
+<body>
+
+<div id="registro">
+ <div>
+  <h3>Registro</h3>
+  <input type="text" placeholder="Nombre" required>
+  <input type="number" placeholder="Edad" required>
+  <select>
+   <option>Alumno</option>
+   <option>Docente</option>
+   <option>Otro</option>
+  </select>
+  <button onclick="entrar()">Entrar</button>
+ </div>
+</div>
+
+<header>
+ <h2>Huertos Escolares · COBAEV 34 Nanchital</h2>
+ <nav>
+  <button onclick="mostrar('inicio')">Inicio</button>
+  <button onclick="mostrar('proceso')">Proceso</button>
+  <button onclick="mostrar('cosechas')">Cosechas</button>
+  <button onclick="mostrar('imagenes')">Imágenes</button>
+  <button onclick="mostrar('saber')">Saber más…</button>
+ </nav>
+</header>
+
+<section id="inicio" class="activo">
+<h3>Idea y Visión del Proyecto</h3>
+<p>
+La idea de esta página surge de la unión de dos proyectos escolares que comparten un mismo objetivo:
+fomentar la conciencia ambiental y la responsabilidad social en los estudiantes del plantel,la pagina web se desarrollo para que se pueda dar a conocer la importancia del medio ambiente y mas gente en casa pueda implementar pequeños huertos en sus hogares.
+</p>
+<p>
+Este proyecto integra el aprendizaje práctico con el uso de la tecnología, demostrando que lo natural
+y lo digital pueden trabajar juntos para lograr un bien comun como lo que es la responsabilidad social.
+</p>
+</section>
+
+<section id="proceso">
+<h3>Proceso de creación del huerto</h3>
+<p><b>1. Preparación de la maceta.</b> Selección y limpieza de macetas con drenaje.</p>
+ <img src="cosecha1.jpg"  style="width:20%; height:30%; object-fit:cover;">
+
+
+<p><b>2. Preparación de la tierra.</b> Mezcla de tierra fértil con abono orgánico.</p>
+<img src="cosecha2.jpg"  style="width:30%; height:10%; object-fit:cover;">
+
+<p><b>3. Siembra.</b> Colocación adecuada de semillas o plántulas.</p>
+<img src="cosecha3.jpg"  style="width:30%; height:30%; object-fit:cover;">
+
+<p><b>4. Cuidados.</b> Riego, sol y observación constante.</p>
+<img src="cosecha4.jpg"  style="width:30%; height:30%; object-fit:cover;">
+
+<p><b>5. Trasplante.</b> Paso de las plantas a áreas verdes del plantel.</p>
+<img src="cosecha5.jpg"  style="width:30%; height:30%; object-fit:cover;">
+</section>
+
+<section id="cosechas">
+<h3>Cosechas del Huerto Escolar</h3>
+
+<div class="cosecha">
+ <img src="albahaca,jpg.jpg" style="width:50%; height:50%; object-fit:cover;">
+ <p><b>Albahaca:</b> Planta aromática de fácil cultivo, contiene aceites escenciales como el linalol y el estragol, que son los responsables de su aroma y saber.</p>
+</div>
+
+<div class="cosecha">
+ <img src="epazote.jpg"  style="width:50%; height:50%; object-fit:cover;">
+ <p><b>Epazote:</b> Planta resistente y adaptada al clima, contiene aceites escenciales como el ascaridol y el p-cimeno, que tienen propiedades antiparasitarias y antifungales.</p>
+</div>
+
+<div class="cosecha">
+ <img src="chile habanero.jpg" style="width:50%; height:50%; object-fit:cover;">
+ <p><b>Chile habanero:</b> Cultivo común en climas cálidos, contiene un alcaloide que es responsable de su picante y tiene propiedades analgesicas y antiinflamatorias.</p>
+</div>
+
+<div class="cosecha">
+ <img src="menta.jpg" style="width:50%; height:50%; object-fit:cover;">
+ <p><b>Menta:</b>Hierba Aromatica, contiene aceites como el mentol y mentona que son los responsables de su aroma y sabor..</p>
+</div>
+
+<div class="cosecha">
+ <img src="maguey morado.jpg" style="width:50%; height:50%; object-fit:cover;">
+ <p><b>Maguey morado:</b>Planta herbacea resistente, contiene saponias que son glucosidos que tienen propiedades antiinflamatorias y antifungales.</p>
+</div>
+
+<p>
+Estas plantas se elegieron debido a su variedad de biomoleculas y grupos funcionales que les confieren sus propiedades y usos.
+</p>
+
+</section>
+
+<!-- ===== NUEVA SECCIÓN IMÁGENES ===== -->
+<section id="imagenes">
+<h3>Galería de Huertos Escolares</h3>
+<p>
+Evidencias del trabajo realizado por los alumnos durante la siembra,
+cuidado y crecimiento del huerto escolar.
+</p>
+
+<div class="galeria">
+ <img src="huerto1.jpg">
+ <img src="huerto2.jpg">
+ <img src="huerto3.jpg">
+ <img src="huerto4.jpg">
+ <img src="huerto5.jpg">
+ <img src="huerto6.jpg">
+ <img src="huerto7.jpg">
+ <img src="huerto8.jpg">
+ <img src="huerto9.jpg">
+ <img src="huerto10.jpg">
+</div>
+</section>
+
+<section id="saber">
+<h3>Saber más…</h3>
+<p>
+Página creada por alumnos de la capacitación de Desarrollo Web,
+basada en el proyecto de Huertos Escolares para fomentar la responsabilidad social, la educacion ambiental y sobre todo que los alumnos en el futuro tengan inculcado el gusto e impacto de ser cuidadosos con el medio ambiente, y que las futuras generaciones de alumnos vean el trabajo de sus exs compañeros de escuela y se sientan motivados a seguir por un cambio para el futuro.
+</p>
+</section>
+
+<a class="btn-cobaev" href="https://www.cobaev.edu.mx" target="_blank">COBAEV 34</a>
+
+</body>
+</html>
